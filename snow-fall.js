@@ -7,6 +7,7 @@ class Snow extends HTMLElement {
 		count: "count", // default: 100
 		mode: "mode",
 		text: "text", // text in snow flake (emoji, too)
+		random: "random",
 	}
 
 	generateCss(mode, count) {
@@ -113,8 +114,9 @@ class Snow extends HTMLElement {
 
 		let d = document.createElement("div");
 		let text = this.getAttribute(Snow.attrs.text);
-		d.innerText = text || "";
+		let chars = this.hasAttribute(Snow.attrs.random) ? [...text] : [text];
 		for(let j = 0, k = count; j<k; j++) {
+			d.innerText = chars[Math.floor(Math.random() * chars.length)] || "";
 			shadowroot.appendChild(d.cloneNode(true));
 		}
 
