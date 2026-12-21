@@ -4,6 +4,10 @@
   "description": "A web component to add snow to your web site (or to an element on your web site).",
   "main": "snow-fall.js",
   "customElements": "custom-elements.json",
+  "files": [
+    "snow-fall.js",
+    "custom-elements.json"
+  ],
   "license": "MIT",
   "publishConfig": {
     "access": "public"
