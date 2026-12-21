@@ -1,6 +1,6 @@
 # `<snow-fall>`
 
-A web component to add snow to your web site (or to an element on your web site). Based off of [this Codepen](https://codepen.io/alphardex/pen/dyPorwJ) from [`alphardex`](https://codepen.io/alphardex).
+A web component to add snow to your web site. Based off of [this Codepen](https://codepen.io/alphardex/pen/dyPorwJ) from [`alphardex`](https://codepen.io/alphardex).
 
 * [Demo](https://zachleat.github.io/snow-fall/demo.html)
 * [Related blog post](https://www.zachleat.com/web/snow-fall/)
@@ -10,13 +10,7 @@ A web component to add snow to your web site (or to an element on your web site)
 ```html
 <script type="module" src="snow-fall.js"></script>
 
-<!-- Add snow to the page -->
 <snow-fall></snow-fall>
-
-<!-- Add snow to the first child element -->
-<snow-fall>
-	<div style="width: 300px; height: 300px">
-</snow-fall>
 ```
 
 Installable from npm:
@@ -66,14 +60,4 @@ _Added in v1.0.2_
 ```html
 <!-- Default: 10px -->
 <snow-fall style="--snow-fall-size: 20px"></snow-fall>
-```
-
-
-### Force the rendering mode (page/element)
-
-_You probably don’t need this._
-
-```html
-<snow-fall mode="page"></snow-fall>
-<snow-fall mode="element"></snow-fall>
 ```

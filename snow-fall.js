@@ -5,31 +5,19 @@ class Snow extends HTMLElement {
 
 	static attrs = {
 		count: "count", // default: 100
-		mode: "mode",
 		text: "text", // text in snow flake (emoji, too)
 		random: "random",
 	}
 
-	generateCss(mode, count) {
+	generateCss(count) {
 		let css = [];
 		css.push(`
-:host([mode="element"]) {
-	display: block;
-	position: relative;
-	overflow: hidden;
-}
-:host([mode="page"]) {
+:host {
 	position: fixed;
 	top: 0;
 	left: 0;
 	right: 0;
-}
-:host([mode="page"]),
-:host([mode="element"]) > * {
 	pointer-events: none;
-}
-:host([mode="element"]) ::slotted(*) {
-	pointer-events: all;
 }
 * {
 	position: absolute;
@@ -48,14 +36,6 @@ class Snow extends HTMLElement {
 		// using vw units (max 100)
 		let dimensions = { width: 100, height: 100 };
 		let units = { x: "vw", y: "vh"};
-
-		if(mode === "element") {
-			dimensions = {
-				width: this.firstElementChild.clientWidth,
-				height: this.firstElementChild.clientHeight,
-			};
-			units = { x: "px", y: "px"};
-		}
 
 		// Thank you @alphardex: https://codepen.io/alphardex/pen/dyPorwJ
 		for(let j = 1; j<= count; j++ ) {
@@ -98,16 +78,8 @@ class Snow extends HTMLElement {
 
 		let count = parseInt(this.getAttribute(Snow.attrs.count)) || 100;
 
-		let mode;
-		if(this.hasAttribute(Snow.attrs.mode)) {
-			mode = this.getAttribute(Snow.attrs.mode);
-		} else {
-			mode = this.firstElementChild ? "element" : "page";
-			this.setAttribute(Snow.attrs.mode, mode);
-		}
-
 		let sheet = new CSSStyleSheet();
-		sheet.replaceSync(this.generateCss(mode, count));
+		sheet.replaceSync(this.generateCss(count));
 
 		let shadowroot = this.attachShadow({ mode: "open" });
 		shadowroot.adoptedStyleSheets = [sheet];
@@ -123,8 +95,6 @@ class Snow extends HTMLElement {
 			d.innerText = chars[Math.floor(Math.random() * chars.length)] || "";
 			shadowroot.appendChild(d.cloneNode(true));
 		}
-
-		shadowroot.appendChild(document.createElement("slot"));
 	}
 }
 
