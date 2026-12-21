@@ -113,8 +113,12 @@ class Snow extends HTMLElement {
 		shadowroot.adoptedStyleSheets = [sheet];
 
 		let d = document.createElement("div");
-		let text = this.getAttribute(Snow.attrs.text);
-		let chars = this.hasAttribute(Snow.attrs.random) ? [...text] : [text];
+		let text = this.getAttribute(Snow.attrs.text) || "";
+		let chars = [text];
+		if(this.hasAttribute(Snow.attrs.random)) {
+			// Keeps emoji whole.
+			chars = "Segmenter" in Intl ? Array.from(new Intl.Segmenter().segment(text), s => s.segment) : [...text];
+		}
 		for(let j = 0, k = count; j<k; j++) {
 			d.innerText = chars[Math.floor(Math.random() * chars.length)] || "";
 			shadowroot.appendChild(d.cloneNode(true));
