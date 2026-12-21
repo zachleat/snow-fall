@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "2.1.0",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "snow-fall.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "Snow",
+          "customElement": true,
+          "tagName": "snow-fall",
+          "attributes": [
+            { "name": "count", "type": { "text": "number" }, "default": "100" },
+            { "name": "text", "type": { "text": "string" } },
+            { "name": "random", "type": { "text": "boolean" } }
+          ],
+          "cssProperties": [
+            { "name": "--snow-fall-color", "default": "rgba(255,255,255,.5)" },
+            { "name": "--snow-fall-size", "default": "10px" }
+          ]
+        }
+      ]
+    }
+  ]
+}
