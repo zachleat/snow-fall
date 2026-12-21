@@ -28,6 +28,14 @@ _Added in v1.0.3_
 <!-- works with --snow-fall-size too -->
 ```
 
+#### Use a random character for each snowflake
+
+_Added in v2.0.0_
+
+```html
+<snow-fall text="❄️⛄" random></snow-fall>
+```
+
 
 ### Use with `<is-land>`
 
@@ -61,3 +69,9 @@ _Added in v1.0.2_
 <!-- Default: 10px -->
 <snow-fall style="--snow-fall-size: 20px"></snow-fall>
 ```
+
+## Changelog
+
+* `v2.0.0`: **Breaking:** removes element mode (`mode` attribute). Adds `random` attribute and a custom elements manifest.
+* `v1.0.3`: Adds `text` attribute.
+* `v1.0.2`: Adds `--snow-fall-size`.
